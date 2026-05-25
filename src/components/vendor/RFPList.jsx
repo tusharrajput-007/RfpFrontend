@@ -14,7 +14,6 @@ const RFPList = () => {
   const [error, setError] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -24,7 +23,7 @@ const RFPList = () => {
   const fetchRFPs = async () => {
     try {
       setLoading(true);
-      const res = await axiosInstance.get(`/rfp/vendor/${user.user_id}`, {
+      const res = await axiosInstance.get(`/rfp/vendor`, {
         params: { page: currentPage, limit: ITEMS_PER_PAGE },
       });
       if (res.data.response === "success") {
